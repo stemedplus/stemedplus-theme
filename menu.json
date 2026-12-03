@@ -62,7 +62,7 @@
               "url": "https://stemedplus.github.io/stemed-collaborators/"
             },
             {
-              "label": "STEMEd+ Groups to Join",
+              "label": "STEMEd+ Lists to Join",
               "url": "https://stemedplus.github.io/stemed-groups/"
             },
             {
@@ -91,10 +91,6 @@
             {
               "label": "Set Up Your STEMEd+ Profile",
               "url": "https://stemedplus.github.io/stemed-start-here/profile-helper/"
-            },
-            {
-              "label": "Create a STEMEd+ Group",
-              "url": "https://stemedplus.github.io/stemed-start-here/group-builder/"
             },
             {
               "label": "Create a STEMEd+ Site",
