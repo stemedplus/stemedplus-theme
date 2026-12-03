@@ -16,6 +16,8 @@ site at its next build** (most sites build daily).
 | `menu.json` | The STEMEd+ Commons menu: Start here, Find (one wide panel of headed groups), Build, Share, About, and a Join button, plus the Log in link. An item can be a link, a link or label with a `submenu`, a label with `groups` (each a `heading` and `links`), or a link with `"button": true`. Every site picks up changes on its next build. |
 | `sp_bar.py` | Builds the green band's HTML from `menu.json`, marking the current site's menu item. Needs no JavaScript. `python sp_bar.py <site-url>` prints it. |
 | `apply.py` | Updates a site's copies: rebuilds each band and refreshes each theme file the site already has. |
+| `share.py`, `seo.json` | Search and share tags. `apply.py` adds them to every page it updates: a title, summary and STEMEd+ picture for links pasted into email lists, Slack, LinkedIn or Bluesky. The pictures live in Start Here (`site/home/share/`, drawn by its `scripts/share_images.py`). To verify the sites in Google Search Console, put the code it gives you in `google_site_verification` in `seo.json`; every page has it after its next build. |
+| `sitemap.py` | Writes `sitemap.xml` for a built site so search engines find every page. Each site's publish workflow runs it just before publishing: `python "$RUNNER_TEMP/stemedplus-theme/sitemap.py" <folder> <site address>`. |
 | `assets/stemedplus-theme.css` | Load after a site's own styles. Colors, fonts, buttons, the join box, and the green band. |
 | `assets/stemedplus-commons-logo-white.png` | The logo in white, for the green band. |
 | `assets/stemedplus-commons-logo.png` | The logo in color. |

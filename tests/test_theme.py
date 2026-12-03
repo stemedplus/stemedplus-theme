@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import apply  # noqa: E402
+import share  # noqa: E402
+import sitemap  # noqa: E402
 import sp_bar  # noqa: E402
 
 FUNDING = "https://stemedplus.github.io/stemed-funding/"
@@ -222,3 +224,64 @@ class IconTests(unittest.TestCase):
         for ch in "{}`'\\":
             self.assertNotIn(ch, tag)
 
+
+
+class ShareTests(unittest.TestCase):
+    PAGE = ('<html><head><title>STEMEd+ Funding &amp; Awards</title>'
+            '<meta name="description" content="Grants for STEM+ education."></head>'
+            f'<body>{OLD_BAND}<main>Hi</main></body></html>')
+
+    def test_bar_page_gets_share_tags_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = make_site(Path(d), {"bars": [{"file": "site/index.html", "current": FUNDING}]}, self.PAGE)
+            self.assertEqual(apply.main(["apply", str(site)]), 0)
+            self.assertEqual(apply.main(["apply", str(site)]), 0)
+            page = (site / "site" / "index.html").read_text()
+            self.assertEqual(page.count("<!-- sp-share -->"), 1)
+            self.assertIn('<meta property="og:title" content="STEMEd+ Funding &amp; Awards">', page)
+            self.assertIn('<meta property="og:description" content="Grants for STEM+ education.">', page)
+            self.assertIn(f'<meta property="og:url" content="{FUNDING}">', page)
+            self.assertIn('home/share/stemed-funding.png"', page)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', page)
+            self.assertLess(page.index("<!-- /sp-share -->"), page.index("</head>"))
+
+    def test_other_pages_add_their_file_name_and_unknown_sites_use_the_default_picture(self):
+        seo = share.load_seo()
+        self.assertEqual(share.page_url(FUNDING, "site/publish.html"), FUNDING + "publish.html")
+        self.assertEqual(share.page_url(FUNDING, "pkg/page.py"), "")
+        self.assertTrue(share.image_for("https://stemedplus.github.io/STEMEd-Digest/", seo).endswith("stemed-digest.png"))
+        self.assertTrue(share.image_for("https://example.org/", seo).endswith(seo["default_image"] + ".png"))
+
+    def test_page_without_title_is_left_without_share_tags(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = make_site(Path(d), {"bars": [{"file": "site/index.html", "current": FUNDING}]},
+                             f"<html><head></head><body>{OLD_BAND}</body></html>")
+            self.assertEqual(apply.main(["apply", str(site)]), 0)
+            self.assertNotIn("sp-share", (site / "site" / "index.html").read_text())
+
+    def test_listed_share_page_without_head_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = make_site(Path(d), {"bars": [{"file": "site/index.html", "current": FUNDING}],
+                                       "share": [{"file": "site/stemedplus-theme.css"}]}, self.PAGE)
+            before = (site / "site" / "index.html").read_text()
+            self.assertEqual(apply.main(["apply", str(site)]), 1)
+            self.assertEqual((site / "site" / "index.html").read_text(), before)
+
+
+class SitemapTests(unittest.TestCase):
+    def test_lists_pages_but_not_hidden_or_redirect_pages(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            (out / "m").mkdir()
+            (out / "index.html").write_text("<html></html>")
+            (out / "publish.html").write_text("<html></html>")
+            (out / "m" / "index.html").write_text("<html></html>")
+            (out / "m" / "a&b.html").write_text("<html></html>")
+            (out / "draft.html").write_text('<meta name="robots" content="noindex">')
+            (out / "old.html").write_text('<meta http-equiv="refresh" content="0; url=new.html">')
+            self.assertEqual(sitemap.main(["sitemap", str(out), "https://stemedplus.github.io/x"]), 0)
+            xml = (out / "sitemap.xml").read_text()
+            for loc in ("https://stemedplus.github.io/x/</loc>", "x/publish.html</loc>", "x/m/</loc>", "x/m/a&amp;b.html"):
+                self.assertIn(loc, xml)
+            self.assertNotIn("draft", xml)
+            self.assertNotIn("old.html", xml)
