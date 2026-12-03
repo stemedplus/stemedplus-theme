@@ -23,6 +23,12 @@ The site lists what to update in `.stemedplus-theme.json` at its root:
   on a bar to leave its page without one. In a Python file, if adding it there would break the
   code (the page is built from short strings), put an empty slot,
   `<footer class="sp-footer"></footer>`, where the footer belongs; it is filled in from then on.
+- Share tags: every `bars` file that is an .html page with a <title> and a </head> also gets the
+  STEMEd+ share block (see share.py): Open Graph and Twitter tags, so a link to it shows a title,
+  a summary and a STEMEd+ picture. Its address is worked out from `current` (index.html is the
+  site address; another top-level page adds its file name); give `"url"` on the bar when that is
+  wrong, or `"share": false` to leave the page out. `share` (optional) lists more pages to tag,
+  each `{"file": ..., "url": ...}`, such as a page template kept in a Python package's folder.
 - `icon_files` (optional): pages whose `<head>` is not in a `bars` file. Every `bars` file with a
   `</head>`, and every file listed here, gets the STEMEd+ browser-tab icon (`icon/` in this
   repository): an existing `<link rel="icon">` is replaced, otherwise one is added before `</head>`.
@@ -38,6 +44,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import share  # noqa: E402
 import sp_bar  # noqa: E402
 
 ASSETS = HERE / "assets"
@@ -83,6 +90,7 @@ def plan(site: Path) -> tuple:
     config = json.loads((site / CONFIG).read_text(encoding="utf-8"))
     menu = sp_bar.load_menu()
     tag = sp_bar.icon()
+    seo = share.load_seo()
     texts = {}
     for b in config.get("bars", []):
         path = site / b["file"]
@@ -94,8 +102,18 @@ def plan(site: Path) -> tuple:
         if b.get("footer", True):
             new = with_footer(new, sp_bar.footer(menu), b["file"])
         new = with_icon(new, tag)
+        if b.get("share", True) and path.suffix == ".html" and "</head>" in new and share.TITLE.search(new):
+            url = b.get("url") or share.page_url(b.get("current", ""), b["file"])
+            new = share.with_share(new, share.tags(new, url, seo))
         check_python(path, new, b["file"])
         texts[path] = new
+    for s in config.get("share", []):
+        path = site / s["file"]
+        text = texts.get(path) or path.read_text(encoding="utf-8")
+        try:
+            texts[path] = share.with_share(text, share.tags(text, s.get("url", ""), seo))
+        except ValueError as exc:
+            raise ValueError(f"{s['file']}: {exc}") from exc
     for f in config.get("icon_files", []):
         path = site / f
         text = texts.get(path) or path.read_text(encoding="utf-8")

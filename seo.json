@@ -1,0 +1,20 @@
+{
+  "site_name": "STEMEd+ Commons",
+  "image_base": "https://stemedplus.github.io/stemed-start-here/home/share/",
+  "default_image": "stemed-start-here",
+  "images": [
+    "stemed-start-here",
+    "stemed-jobs",
+    "stemed-funding",
+    "stemed-awards",
+    "stemed-conferences",
+    "stemed-deadlines",
+    "stemed-professional-development",
+    "stem-ed-research-programs",
+    "stemed-digest",
+    "stemed-collaborators",
+    "stemed-lists",
+    "stemed-atlas"
+  ],
+  "google_site_verification": ""
+}
