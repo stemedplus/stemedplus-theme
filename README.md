@@ -33,7 +33,7 @@ site at its next build** (most sites build daily).
 | Conferences | [stemed-conferences](https://github.com/stemedplus/stemed-conferences) |
 | Professional Development | [stemed-professional-development](https://github.com/stemedplus/stemed-professional-development) |
 | Deadlines | [stemed-deadlines](https://github.com/stemedplus/stemed-deadlines) |
-| Find Collaborators | [stemed-collaborators](https://github.com/stemedplus/stemed-collaborators) |
+| STEMEd+ People to Meet | [stemed-collaborators](https://github.com/stemedplus/stemed-collaborators) |
 | HuMeta Library | [humeta-library](https://github.com/stemedplus/humeta-library) |
 
 ## Adding a site
