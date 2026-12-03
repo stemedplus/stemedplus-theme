@@ -68,10 +68,6 @@
             {
               "label": "STEMEd+ Sites to Explore",
               "url": "https://stemedplus.org/sites/"
-            },
-            {
-              "label": "STEMEd+ Members",
-              "url": "https://stemedplus.profile.hcommons.org/members/"
             }
           ]
         },
@@ -94,7 +90,7 @@
           "links": [
             {
               "label": "Set Up Your STEMEd+ Profile",
-              "url": "https://stemedplus.profile.hcommons.org/edit-profile/"
+              "url": "https://stemedplus.github.io/stemed-start-here/profile-helper/"
             },
             {
               "label": "Create a STEMEd+ Group",
