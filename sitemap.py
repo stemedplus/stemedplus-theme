@@ -4,8 +4,9 @@ Run from a site's publish workflow after the build, on the folder that gets publ
 
     python /path/to/stemedplus-theme/sitemap.py OUTPUT_DIR https://stemedplus.github.io/<site>/
 
-Every .html file is listed (index.html as its folder's address), except pages that ask not to be
-indexed (<meta name="robots" content="noindex">) and redirect pages. Run it again on each publish:
+Every .html page with a <title> is listed (index.html as its folder's address), except pages that ask
+not to be indexed (<meta name="robots" content="noindex">) and redirect pages. Files without a
+<title> are fragments for pasting elsewhere, not pages, and are left out. Run it again on each publish:
 the sitemap is rebuilt from what is there.
 """
 import re
@@ -13,6 +14,7 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+TITLE = re.compile(r"<title[\s>]", re.I)
 NOINDEX = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
 REDIRECT = re.compile(r'<meta\s+http-equiv="refresh"', re.I)
 
@@ -25,7 +27,7 @@ def page_urls(out: Path, base: str) -> list:
         if any(part.startswith((".", "_")) for part in rel.split("/")):
             continue
         head = path.read_text(encoding="utf-8", errors="replace")[:20000]
-        if NOINDEX.search(head) or REDIRECT.search(head):
+        if not TITLE.search(head) or NOINDEX.search(head) or REDIRECT.search(head):
             continue
         if rel == "index.html":
             rel = ""

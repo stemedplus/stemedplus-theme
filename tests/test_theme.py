@@ -273,15 +273,16 @@ class SitemapTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
             (out / "m").mkdir()
-            (out / "index.html").write_text("<html></html>")
-            (out / "publish.html").write_text("<html></html>")
-            (out / "m" / "index.html").write_text("<html></html>")
-            (out / "m" / "a&b.html").write_text("<html></html>")
-            (out / "draft.html").write_text('<meta name="robots" content="noindex">')
-            (out / "old.html").write_text('<meta http-equiv="refresh" content="0; url=new.html">')
+            page = "<html><head><title>T</title></head></html>"
+            for name in ("index.html", "publish.html", "m/index.html", "m/a&b.html"):
+                (out / name).write_text(page)
+            (out / "draft.html").write_text('<title>D</title><meta name="robots" content="noindex">')
+            (out / "old.html").write_text('<title>O</title><meta http-equiv="refresh" content="0; url=new.html">')
+            (out / "fragment.html").write_text('<nav>jobs by discipline</nav>')
             self.assertEqual(sitemap.main(["sitemap", str(out), "https://stemedplus.github.io/x"]), 0)
             xml = (out / "sitemap.xml").read_text()
             for loc in ("https://stemedplus.github.io/x/</loc>", "x/publish.html</loc>", "x/m/</loc>", "x/m/a&amp;b.html"):
                 self.assertIn(loc, xml)
             self.assertNotIn("draft", xml)
             self.assertNotIn("old.html", xml)
+            self.assertNotIn("fragment", xml)
