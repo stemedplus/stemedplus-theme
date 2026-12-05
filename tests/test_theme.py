@@ -114,6 +114,29 @@ class FooterTests(unittest.TestCase):
         for text in ("Knowledge Commons", "OAC-2226271", "DRL-2321946", "OAC-2531819", "Jenison Fund"):
             self.assertIn(text, foot)
 
+    def test_board_footer_says_updates_take_up_to_24_hours(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp), {"bars": [{"file": "site/index.html", "current": FUNDING}]})
+            self.assertEqual(apply.main(["apply.py", str(site)]), 0)
+            html = (site / "site" / "index.html").read_text()
+            self.assertIn('class="sp-refresh"', html)
+            self.assertIn("up to 24 hours", html)
+            for ch in "{}`'\\":
+                self.assertNotIn(ch, sp_bar.footer(note=sp_bar.REFRESH_NOTE))
+
+    def test_refresh_note_can_be_left_off_or_reworded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp), {"bars": [{"file": "site/index.html", "current": FUNDING, "refresh_note": False}]})
+            self.assertEqual(apply.main(["apply.py", str(site)]), 0)
+            self.assertNotIn("sp-refresh", (site / "site" / "index.html").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp), {"bars": [{"file": "site/index.html", "current": FUNDING, "refresh_note": "Cards update overnight."}]})
+            self.assertEqual(apply.main(["apply.py", str(site)]), 0)
+            self.assertIn("Cards update overnight.", (site / "site" / "index.html").read_text())
+
+    def test_plain_footer_has_no_note(self):
+        self.assertNotIn("sp-refresh", sp_bar.footer())
+
     def test_footer_counts_visits_once(self):
         foot = sp_bar.footer()
         self.assertEqual(foot.count("stemedplus.goatcounter.com/count"), 1)

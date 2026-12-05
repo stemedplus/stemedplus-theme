@@ -73,10 +73,17 @@ def icon() -> str:
     return f'<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,{data}">'
 
 
-def footer(menu: dict = None) -> str:
-    """The STEMEd+ Commons footer's HTML, as on stemedplus.org."""
+# The line a board adds above the footer text, so people know when their changes will show.
+# It goes on the GitHub Pages boards only (apply.py), not on stemedplus.org or members' sites.
+REFRESH_NOTE = ("STEMEd+ boards update once a day, so new listings and changes "
+                "can take up to 24 hours to appear.")
+
+
+def footer(menu: dict = None, note: str = "") -> str:
+    """The STEMEd+ Commons footer's HTML, as on stemedplus.org, with an optional note line above it."""
     menu = menu or load_menu()
-    return f'<footer class="sp-footer"><div class="sp-fin"><p>{menu["footer"]}</p></div>{GOATCOUNTER}</footer>'
+    first = f'<p class="sp-refresh">{html.escape(note, quote=False)}</p>' if note else ""
+    return f'<footer class="sp-footer"><div class="sp-fin">{first}<p>{menu["footer"]}</p></div>{GOATCOUNTER}</footer>'
 
 
 def bar(current: str = "", logo: str = "stemedplus-commons-logo-white.png", menu: dict = None) -> str:

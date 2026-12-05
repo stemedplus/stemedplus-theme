@@ -20,7 +20,10 @@ The site lists what to update in `.stemedplus-theme.json` at its root:
   (default `stemedplus-commons-logo-white.png`). The same page also gets the STEMEd+ Commons
   footer, as on stemedplus.org: it is refreshed if the file has one, and otherwise added just
   before the first `</body>` after the band (below the site's own footer). Set `"footer": false`
-  on a bar to leave its page without one. In a Python file, if adding it there would break the
+  on a bar to leave its page without one. Above the footer text the page also gets a line saying
+  that boards update once a day, so changes can take up to 24 hours to appear (sp_bar.REFRESH_NOTE).
+  Set `"refresh_note": false` on a bar to leave it out (for a tool page that shows nothing from the
+  daily build), or give your own wording as a string. In a Python file, if adding it there would break the
   code (the page is built from short strings), put an empty slot,
   `<footer class="sp-footer"></footer>`, where the footer belongs; it is filled in from then on.
 - Share tags: every `bars` file that is an .html page with a <title> and a </head> also gets the
@@ -100,7 +103,9 @@ def plan(site: Path) -> tuple:
         if n == 0:
             raise ValueError(f"{b['file']}: no STEMEd+ band found")
         if b.get("footer", True):
-            new = with_footer(new, sp_bar.footer(menu), b["file"])
+            note = b.get("refresh_note", True)
+            note = sp_bar.REFRESH_NOTE if note is True else (note or "")
+            new = with_footer(new, sp_bar.footer(menu, note), b["file"])
         new = with_icon(new, tag)
         if b.get("share", True) and path.suffix == ".html" and "</head>" in new and share.TITLE.search(new):
             url = b.get("url") or share.page_url(b.get("current", ""), b["file"])
