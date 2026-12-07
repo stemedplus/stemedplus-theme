@@ -77,6 +77,10 @@
             {
               "label": "STEMEd+ Library",
               "url": "https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest"
+            },
+            {
+              "label": "Digital Tools",
+              "url": "https://stemedplus.github.io/stemed-digital-tools/"
             }
           ]
         }
@@ -142,6 +146,10 @@
             {
               "label": "Suggest a Journal",
               "url": "https://stemedplus.github.io/STEMEd-Digest/publish.html#add"
+            },
+            {
+              "label": "Suggest a Digital Tool",
+              "url": "https://stemedplus.github.io/stemed-digital-tools/#add"
             }
           ]
         }
