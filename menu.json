@@ -105,6 +105,10 @@
               "url": "https://stemedplus.github.io/stemed-start-here/build/"
             },
             {
+              "label": "Create a STEMEd+ List",
+              "url": "https://stemedplus.github.io/stemed-start-here/group-builder/"
+            },
+            {
               "label": "Request a STEMEd+ Collection",
               "url": "https://stemedplus.org/contact-us/"
             }
@@ -154,6 +158,10 @@
             {
               "label": "Suggest a Digital Tool",
               "url": "https://stemedplus.github.io/stemed-digital-tools/#add"
+            },
+            {
+              "label": "Suggest a Federal Program",
+              "url": "https://stemedplus.github.io/stemed-funded-projects/#add"
             }
           ]
         }
@@ -181,12 +189,20 @@
             {
               "label": "Partner with Us",
               "url": "https://stemedplus.org/collaborate/"
+            },
+            {
+              "label": "Open by Design",
+              "url": "https://stemedplus.github.io/stemed-start-here/open/"
             }
           ]
         },
         {
           "heading": "Get Help",
           "links": [
+            {
+              "label": "Not Sure Where to Start?",
+              "url": "https://stemedplus.github.io/stemed-start-here/doors/"
+            },
             {
               "label": "FAQ",
               "url": "https://stemedplus.org/stemed-commons-frequently-asked-questions/"
