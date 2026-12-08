@@ -53,6 +53,10 @@
               "url": "https://stemedplus.github.io/stemed-conferences/"
             },
             {
+              "label": "Talks & Seminars",
+              "url": "https://stemedplus.github.io/stemed-talks/"
+            },
+            {
               "label": "Deadlines",
               "url": "https://stemedplus.github.io/stemed-deadlines/"
             }
@@ -125,6 +129,10 @@
             {
               "label": "Add a Work to the STEMEd+ Library",
               "url": "https://stemedplus.github.io/stemed-start-here/add-a-work/"
+            },
+            {
+              "label": "Share Your Talk",
+              "url": "https://github.com/stemedplus/stemed-talks/issues/new?template=share_talk.yml"
             }
           ]
         },
