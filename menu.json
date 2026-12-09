@@ -114,7 +114,7 @@
             },
             {
               "label": "Request a STEMEd+ Collection",
-              "url": "https://stemedplus.org/contact-us/"
+              "url": "https://stemedplus.github.io/stemed-start-here/send-us/?topic=collection"
             }
           ]
         }
@@ -132,7 +132,7 @@
             },
             {
               "label": "Share Your Talk",
-              "url": "https://github.com/stemedplus/stemed-talks/issues/new?template=share_talk.yml"
+              "url": "https://stemedplus.github.io/stemed-start-here/send-us/?topic=talk"
             }
           ]
         },
@@ -218,6 +218,10 @@
             {
               "label": "Help & Support",
               "url": "https://support.hcommons.org/"
+            },
+            {
+              "label": "What to Send Us",
+              "url": "https://stemedplus.github.io/stemed-start-here/send-us/"
             },
             {
               "label": "Contact Us",
