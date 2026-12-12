@@ -87,10 +87,6 @@
               "url": "https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest"
             },
             {
-              "label": "HuMeta Library",
-              "url": "https://stemedplus.github.io/humeta-library/"
-            },
-            {
               "label": "Digital Tools",
               "url": "https://stemedplus.github.io/stemed-digital-tools/"
             }
@@ -122,7 +118,7 @@
             },
             {
               "label": "Request a STEMEd+ Collection",
-              "url": "https://stemedplus.github.io/stemed-start-here/send-us/?topic=collection"
+              "url": "https://stemedplus.org/contact-us/"
             }
           ]
         }
@@ -135,16 +131,8 @@
           "heading": "Your Work",
           "links": [
             {
-              "label": "Register Your Study",
-              "url": "https://stemedplus.org/humeta/"
-            },
-            {
               "label": "Add a Work to the STEMEd+ Library",
               "url": "https://stemedplus.github.io/stemed-start-here/add-a-work/"
-            },
-            {
-              "label": "Share Your Talk",
-              "url": "https://stemedplus.github.io/stemed-start-here/send-us/?topic=talk"
             }
           ]
         },
@@ -203,10 +191,6 @@
               "url": "https://stemedplus.org/vision-research/"
             },
             {
-              "label": "HuMeta",
-              "url": "https://stemedplus.org/humeta/"
-            },
-            {
               "label": "Governance",
               "url": "https://stemedplus.org/governance/"
             },
@@ -224,10 +208,6 @@
           "heading": "Get Help",
           "links": [
             {
-              "label": "Not Sure Where to Start?",
-              "url": "https://stemedplus.github.io/stemed-start-here/doors/"
-            },
-            {
               "label": "FAQ",
               "url": "https://stemedplus.org/stemed-commons-frequently-asked-questions/"
             },
@@ -236,12 +216,12 @@
               "url": "https://support.hcommons.org/"
             },
             {
-              "label": "What to Send Us",
-              "url": "https://stemedplus.github.io/stemed-start-here/send-us/"
-            },
-            {
               "label": "Contact Us",
               "url": "https://stemedplus.org/contact-us/"
+            },
+            {
+              "label": "Not Sure Where to Start?",
+              "url": "https://stemedplus.github.io/stemed-start-here/doors/"
             }
           ]
         },
