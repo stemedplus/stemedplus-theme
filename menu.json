@@ -122,7 +122,7 @@
             },
             {
               "label": "Request a STEMEd+ Collection",
-              "url": "https://stemedplus.github.io/stemed-start-here/send-us/?topic=collection"
+              "url": "https://stemedplus.org/contact-us/"
             }
           ]
         }
@@ -134,10 +134,6 @@
         {
           "heading": "Your Work",
           "links": [
-            {
-              "label": "Register Your Study",
-              "url": "https://stemedplus.org/humeta/"
-            },
             {
               "label": "Add a Work to the STEMEd+ Library",
               "url": "https://stemedplus.github.io/stemed-start-here/add-a-work/"
@@ -203,10 +199,6 @@
               "url": "https://stemedplus.org/vision-research/"
             },
             {
-              "label": "HuMeta",
-              "url": "https://stemedplus.org/humeta/"
-            },
-            {
               "label": "Governance",
               "url": "https://stemedplus.org/governance/"
             },
@@ -224,10 +216,6 @@
           "heading": "Get Help",
           "links": [
             {
-              "label": "Not Sure Where to Start?",
-              "url": "https://stemedplus.github.io/stemed-start-here/doors/"
-            },
-            {
               "label": "FAQ",
               "url": "https://stemedplus.org/stemed-commons-frequently-asked-questions/"
             },
@@ -242,6 +230,10 @@
             {
               "label": "Contact Us",
               "url": "https://stemedplus.org/contact-us/"
+            },
+            {
+              "label": "Not Sure Where to Start?",
+              "url": "https://stemedplus.github.io/stemed-start-here/doors/"
             }
           ]
         },
