@@ -87,6 +87,10 @@
               "url": "https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest"
             },
             {
+              "label": "HuMeta Library",
+              "url": "https://stemedplus.github.io/humeta-library/"
+            },
+            {
               "label": "Digital Tools",
               "url": "https://stemedplus.github.io/stemed-digital-tools/"
             }
@@ -100,6 +104,10 @@
         {
           "heading": "For You & Your Team",
           "links": [
+            {
+              "label": "Describe Your Study with HuMeta",
+              "url": "https://stemedplus.org/humeta/"
+            },
             {
               "label": "Set Up Your STEMEd+ Profile",
               "url": "https://stemedplus.github.io/stemed-start-here/profile-helper/"
@@ -126,6 +134,10 @@
         {
           "heading": "Your Work",
           "links": [
+            {
+              "label": "Register Your Study",
+              "url": "https://stemedplus.org/humeta/"
+            },
             {
               "label": "Add a Work to the STEMEd+ Library",
               "url": "https://stemedplus.github.io/stemed-start-here/add-a-work/"
@@ -189,6 +201,10 @@
             {
               "label": "Vision & Research",
               "url": "https://stemedplus.org/vision-research/"
+            },
+            {
+              "label": "HuMeta",
+              "url": "https://stemedplus.org/humeta/"
             },
             {
               "label": "Governance",
@@ -256,5 +272,5 @@
       "button": true
     }
   ],
-  "footer": "<strong>This site is part of <a href=\"https://stemedplus.org/\">STEMEd+ Commons</a>, a Commons within <a href=\"https://hcommons.org/\">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271\">OAC-2226271</a><strong>, </strong><a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946\">DRL-2321946</a><strong>, </strong><a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819\">OAC-2531819</a> and by Michigan State University through the <a href=\"https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support\">Jenison Fund</a>."
+  "footer": "<strong>This site is part of <a href=\"https://stemedplus.org/\">STEMEd+ Commons</a>, a Commons within <a href=\"https://hcommons.org/\">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. STEMEd+ Commons also develops </strong><a href=\"https://stemedplus.org/humeta/\">HuMeta</a><strong>, open metadata for the human sciences. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271\">OAC-2226271</a><strong>, </strong><a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946\">DRL-2321946</a><strong>, </strong><a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819\">OAC-2531819</a> and by Michigan State University through the <a href=\"https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support\">Jenison Fund</a>."
 }
