@@ -42,6 +42,40 @@ class DisciplineListTests(unittest.TestCase):
         self.assertEqual(by_id["computing"]["humeta_disciplines"], ["anzsrc_46"])
         self.assertGreaterEqual(self.doc["version"], 7)
 
+    def test_broadening_participation_names_roles_not_boilerplate(self):
+        """Old and new names of this work (DEI, access and opportunity, belonging) count as offices, roles, and
+        programs; equal-opportunity statements and descriptions of the institution do not."""
+        d = {x["id"]: x for x in self.disciplines}["broadening_participation"]
+        rule = re.compile(r"\b(?:" + d["match"]["terms"] + r")\b"
+                          + "".join(r"|\b(?-i:" + a + r")\b" for a in d["match"]["acronyms"]), re.IGNORECASE)
+        self.assertTrue(d.get("named_only"))
+        for text in ("Director of Broadening Participation in Engineering",
+                     "Assistant Director, Office of Diversity, Equity and Inclusion",
+                     "DEI Coordinator for the College of Natural Science", "Vice Provost for Access and Opportunity",
+                     "Program Coordinator, Office of Access and Engagement", "Director, Center for Inclusive Excellence in STEM",
+                     "Associate Dean for Community and Belonging", "LSAMP Program Coordinator", "McNair Scholars Program Director",
+                     "Coordinate programs supporting first-generation students in the sciences.",
+                     "Postdoc studying students' sense of belonging in introductory chemistry",
+                     "Lead recruitment of underrepresented students into geoscience", "First-generation student success coordinator",
+                     "Research on equity in STEM education", "Women in Engineering program manager", "Chief Diversity Officer",
+                     "Increase the number of students underrepresented in STEM who earn degrees"):
+            with self.subTest(text=text):
+                self.assertRegex(text, rule)
+        for text in ("The University is an equal opportunity employer committed to diversity, equity, and inclusion.",
+                     "Women and members of underrepresented groups are encouraged to apply.",
+                     "We value diversity and inclusion and foster an inclusive community.",
+                     "MSU is committed to inclusive excellence and a welcoming campus.",
+                     "We are committed to DEI and to building a diverse faculty.",
+                     "Demonstrated commitment to inclusive teaching practices.",
+                     "Open access journals and community engagement activities.", "Student success advisor for engineering majors.",
+                     "Provide equal access and opportunities to all employees.",
+                     "CSU serves a diverse student body, many of whom are first-generation students.",
+                     "As a Hispanic-Serving Institution, UTEP educates the region.",
+                     "Our students come from historically underrepresented backgrounds.",
+                     "Assistant Professor of Physics Education Research"):
+            with self.subTest(text=text):
+                self.assertNotRegex(text, rule)
+
 
 class HumetaTermCheckTests(unittest.TestCase):
     """check_humeta_terms.py runs against humeta-profile in the workflow; here it gets a small
