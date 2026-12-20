@@ -92,6 +92,8 @@ def bar(current: str = "", logo: str = "stemedplus-commons-logo-white.png", menu
     e = html.escape
 
     def a(label, url, new_tab=False):
+        # Knowledge Commons pages open in a new tab, so the STEMEd+ page stays open behind them.
+        new_tab = new_tab or bool(re.match(r"https?://([a-z0-9-]+\.)*hcommons\.org(/|$)", url))
         cur = ' aria-current="page"' if current and url == current else ""
         tab = ' target="_blank" rel="noopener"' if new_tab else ""
         sr = '<span class="sp-sr"> (opens in a new tab)</span>' if new_tab else ""

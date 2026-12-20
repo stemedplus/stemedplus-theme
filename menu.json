@@ -84,7 +84,7 @@
           "links": [
             {
               "label": "STEMEd+ Library",
-              "url": "https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest"
+              "url": "https://stemedplus.github.io/stemed-library/"
             },
             {
               "label": "HuMeta Library",
@@ -135,8 +135,8 @@
           "heading": "Your Work",
           "links": [
             {
-              "label": "Add a Work to the STEMEd+ Library",
-              "url": "https://stemedplus.github.io/stemed-start-here/add-a-work/"
+              "label": "Add Your Works to the STEMEd+ Library",
+              "url": "https://stemedplus.github.io/stemed-deposit/"
             },
             {
               "label": "Share Your Talk",
