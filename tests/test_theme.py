@@ -48,7 +48,7 @@ class MenuTests(unittest.TestCase):
         self.assertIn('<button type="button" class="sp-label" aria-haspopup="true">Find</button>', band)
         for heading in ("Careers &amp; Learning", "Research &amp; Funding", "People &amp; Communities", "Library"):
             self.assertIn(f'<p class="sp-head">{heading}</p>', band)
-        self.assertIn('<li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li>', band)
+        self.assertIn('<li class="sp-btn"><a href="https://stemedplus.org/join-stemed/" data-goatcounter-click="menu-join">Join STEMEd+</a></li>', band)
 
     def test_group_without_heading_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
