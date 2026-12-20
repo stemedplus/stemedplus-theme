@@ -208,6 +208,8 @@ class KnowledgeCommonsLinks(unittest.TestCase):
         self.assertIn('href="https://stemedplus.org/library/"', band)
         self.assertIn('href="https://stemedplus.org/deposit/"', band)
         self.assertNotIn("works.hcommons.org/collections/stemedplus", band)
+        for name in ("menu-join", "menu-library", "menu-add-works"):
+            self.assertIn(f'data-goatcounter-click="{name}"', band)
 
 
 if __name__ == "__main__":
