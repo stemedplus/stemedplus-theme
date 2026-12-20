@@ -196,6 +196,20 @@ class LoginSpellingTests(unittest.TestCase):
             page = f'<div class="sp-bar"><div class="sp-in">x</nav><a class="sp-login" href="y">{label}</a></div></div>'
             self.assertTrue(apply.BAND.search(page), label)
 
+
+class KnowledgeCommonsLinks(unittest.TestCase):
+    def test_open_in_a_new_tab_and_library_links_stay_on_stemedplus(self):
+        import re
+        import sp_bar
+        band = sp_bar.bar()
+        for href, attrs in re.findall(r'<a href="([^"]+)"([^>]*)>', band):
+            if re.match(r"https?://([a-z0-9-]+\.)*hcommons\.org", href):
+                self.assertIn('target="_blank"', attrs, href)
+        self.assertIn('href="https://stemedplus.github.io/stemed-library/"', band)
+        self.assertIn('href="https://stemedplus.github.io/stemed-deposit/"', band)
+        self.assertNotIn("works.hcommons.org/collections/stemedplus", band)
+
+
 if __name__ == "__main__":
     unittest.main()
 
