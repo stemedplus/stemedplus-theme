@@ -29,6 +29,12 @@ ICON_FILE = Path(__file__).parent / "icon" / "stemedplus-icon-64.png"
 # Double quotes only: sites put the footer inside code templates (see load_menu).
 GOATCOUNTER = ('<script data-goatcounter="https://stemedplus.goatcounter.com/count" '
                'async src="https://gc.zgo.at/count.js"></script>')
+#: Menu links whose clicks are counted in GoatCounter (as events with these names).
+MENU_CLICKS = {
+    "https://stemedplus.org/join-stemed": "menu-join",
+    "https://stemedplus.org/library": "menu-library",
+    "https://stemedplus.org/deposit": "menu-add-works",
+}
 CHEVRON = ('<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">'
            '<path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg>')
 
@@ -95,6 +101,8 @@ def bar(current: str = "", logo: str = "stemedplus-commons-logo-white.png", menu
         # Knowledge Commons pages open in a new tab, so the STEMEd+ page stays open behind them.
         new_tab = new_tab or bool(re.match(r"https?://([a-z0-9-]+\.)*hcommons\.org(/|$)", url))
         cur = ' aria-current="page"' if current and url == current else ""
+        click = MENU_CLICKS.get(url.rstrip("/"))
+        cur += f' data-goatcounter-click="{click}"' if click else ""
         tab = ' target="_blank" rel="noopener"' if new_tab else ""
         sr = '<span class="sp-sr"> (opens in a new tab)</span>' if new_tab else ""
         return f'<a href="{e(url)}"{cur}{tab}>{e(label)}{sr}</a>'

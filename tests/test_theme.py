@@ -48,7 +48,7 @@ class MenuTests(unittest.TestCase):
         self.assertIn('<button type="button" class="sp-label" aria-haspopup="true">Find</button>', band)
         for heading in ("Careers &amp; Learning", "Research &amp; Funding", "People &amp; Communities", "Library"):
             self.assertIn(f'<p class="sp-head">{heading}</p>', band)
-        self.assertIn('<li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li>', band)
+        self.assertIn('<li class="sp-btn"><a href="https://stemedplus.org/join-stemed/" data-goatcounter-click="menu-join">Join STEMEd+</a></li>', band)
 
     def test_group_without_heading_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
@@ -205,9 +205,11 @@ class KnowledgeCommonsLinks(unittest.TestCase):
         for href, attrs in re.findall(r'<a href="([^"]+)"([^>]*)>', band):
             if re.match(r"https?://([a-z0-9-]+\.)*hcommons\.org", href):
                 self.assertIn('target="_blank"', attrs, href)
-        self.assertIn('href="https://stemedplus.github.io/stemed-library/"', band)
-        self.assertIn('href="https://stemedplus.github.io/stemed-deposit/"', band)
+        self.assertIn('href="https://stemedplus.org/library/"', band)
+        self.assertIn('href="https://stemedplus.org/deposit/"', band)
         self.assertNotIn("works.hcommons.org/collections/stemedplus", band)
+        for name in ("menu-join", "menu-library", "menu-add-works"):
+            self.assertIn(f'data-goatcounter-click="{name}"', band)
 
 
 if __name__ == "__main__":
