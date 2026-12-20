@@ -205,8 +205,8 @@ class KnowledgeCommonsLinks(unittest.TestCase):
         for href, attrs in re.findall(r'<a href="([^"]+)"([^>]*)>', band):
             if re.match(r"https?://([a-z0-9-]+\.)*hcommons\.org", href):
                 self.assertIn('target="_blank"', attrs, href)
-        self.assertIn('href="https://stemedplus.github.io/stemed-library/"', band)
-        self.assertIn('href="https://stemedplus.github.io/stemed-deposit/"', band)
+        self.assertIn('href="https://stemedplus.org/library/"', band)
+        self.assertIn('href="https://stemedplus.org/deposit/"', band)
         self.assertNotIn("works.hcommons.org/collections/stemedplus", band)
 
 
