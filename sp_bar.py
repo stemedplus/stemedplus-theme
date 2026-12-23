@@ -33,7 +33,7 @@ GOATCOUNTER = ('<script data-goatcounter="https://stemedplus.goatcounter.com/cou
 MENU_CLICKS = {
     "https://stemedplus.org/join-stemed": "menu-join",
     "https://stemedplus.org/library": "menu-library",
-    "https://stemedplus.org/deposit": "menu-add-works",
+    "https://stemedplus.github.io/stemed-start-here/add-a-work": "menu-add-works",
 }
 CHEVRON = ('<svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">'
            '<path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg>')
