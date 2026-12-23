@@ -206,7 +206,8 @@ class KnowledgeCommonsLinks(unittest.TestCase):
             if re.match(r"https?://([a-z0-9-]+\.)*hcommons\.org", href):
                 self.assertIn('target="_blank"', attrs, href)
         self.assertIn('href="https://stemedplus.org/library/"', band)
-        self.assertIn('href="https://stemedplus.org/deposit/"', band)
+        self.assertIn('href="https://stemedplus.github.io/stemed-start-here/add-a-work/"', band)
+        self.assertNotIn("stemedplus.org/deposit", band)   # the deposit tool is offline
         self.assertNotIn("works.hcommons.org/collections/stemedplus", band)
         for name in ("menu-join", "menu-library", "menu-add-works"):
             self.assertIn(f'data-goatcounter-click="{name}"', band)
