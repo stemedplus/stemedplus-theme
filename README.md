@@ -36,7 +36,7 @@ site at its next build** (most sites build daily).
 | Professional Development | [stemed-professional-development](https://github.com/stemedplus/stemed-professional-development) |
 | Deadlines | [stemed-deadlines](https://github.com/stemedplus/stemed-deadlines) |
 | STEMEd+ People to Meet | [stemed-collaborators](https://github.com/stemedplus/stemed-collaborators) |
-| HuMeta Library | [humeta-library](https://github.com/stemedplus/humeta-library) |
+| HuMeta library catalogue | [humeta-library](https://github.com/stemedplus/humeta-library) |
 
 ## Adding a site
 
