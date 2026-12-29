@@ -71,6 +71,8 @@ site at its next build** (most sites build daily).
    If this repository can't be reached, or a file can't be updated, the step changes nothing and
    the site builds with its own copies.
 4. Add the site to the menu in `menu.json` and to the table above.
+5. If the site has its own icon, add it to [stemedplus/brand](https://github.com/stemedplus/brand)
+   ("Adding a new icon" in its README), so every icon lives in one place.
 
 ## Checking a change
 

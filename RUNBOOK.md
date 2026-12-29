@@ -53,7 +53,9 @@ Each board is a GitHub repository in the **stemedplus** organization, published 
 
 **Change the menu:** edit `menu.json`, push, and let tests pass. Each board picks it up on its next run; re-run a board to see it sooner.
 
-**Add a new board to the shared look:** follow "Adding a site" in the README: copy the assets, add `.stemedplus-theme.json`, add the refresh step to the board's workflow, and add the board to `menu.json`.
+**Add a new board to the shared look:** follow "Adding a site" in the README: copy the assets, add `.stemedplus-theme.json`, add the refresh step to the board's workflow, and add the board to `menu.json`, and add its icon to stemedplus/brand.
+
+**Add or change an icon:** put it in stemedplus/brand first ("Adding a new icon" in its README); sites copy it from there.
 
 **Remember the WordPress side:** the menu and footer on stemedplus.org and member sites are pasted in by hand from Build Your STEMEd+ Site, so a menu change here also needs the footer code updated there.
 
