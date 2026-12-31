@@ -1,0 +1,9 @@
+<!-- STEMEd+ Commons: show signed-in members a profile prompt instead of "Join STEMEd+".
+     Paste into a Custom HTML block in the stemedplus.org header (Site Editor > Patterns > Header).
+     Any block with the Additional CSS class sp-members-only shows only to signed-in members;
+     sp-visitors-only shows only to visitors who aren't signed in. WordPress marks signed-in
+     pages with the body class "logged-in". From stemedplus-theme/wordpress/; see RUNBOOK.md. -->
+<style>
+body:not(.logged-in) .sp-members-only { display: none !important; }
+body.logged-in .sp-visitors-only { display: none !important; }
+</style>

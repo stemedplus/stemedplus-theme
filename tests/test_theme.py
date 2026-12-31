@@ -326,3 +326,18 @@ class SitemapTests(unittest.TestCase):
             self.assertNotIn("draft", xml)
             self.assertNotIn("old.html", xml)
             self.assertNotIn("fragment", xml)
+
+
+class WordPressSnippetTests(unittest.TestCase):
+    """The snippets pasted into stemedplus.org (RUNBOOK.md, "Profile prompt for signed-in members")."""
+
+    def test_swap_rule_hides_each_class_from_the_other_audience(self):
+        css = (ROOT / "wordpress" / "signed-in-swap.html").read_text(encoding="utf-8")
+        self.assertIn("body:not(.logged-in) .sp-members-only { display: none !important; }", css)
+        self.assertIn("body.logged-in .sp-visitors-only { display: none !important; }", css)
+
+    def test_banner_is_for_members_and_links_the_profile_helper(self):
+        banner = (ROOT / "wordpress" / "welcome-banner.html").read_text(encoding="utf-8")
+        self.assertIn('class="sp-members-only"', banner)
+        self.assertIn("https://stemedplus.github.io/stemed-start-here/profile-helper/", banner)
+        self.assertNotIn("<script", banner)
