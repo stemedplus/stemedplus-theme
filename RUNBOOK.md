@@ -57,6 +57,15 @@ Each board is a GitHub repository in the **stemedplus** organization, published 
 
 **Add or change an icon:** put it in stemedplus/brand first ("Adding a new icon" in its README); sites copy it from there.
 
+**Profile prompt for signed-in members (stemedplus.org).** Visitors who aren't signed in see **Join STEMEd+** in the stemedplus.org menu; signed-in members see **Set Up Your Profile** instead, and a welcome banner at the top of the home page points them to the Profile Helper. Both are pasted by hand from `wordpress/`:
+
+1. **The swap rule.** In the Site Editor, open the header and add a Custom HTML block containing `wordpress/signed-in-swap.html`. It hides anything with the class `sp-members-only` from visitors who aren't signed in, and anything with `sp-visitors-only` from members who are, using the `logged-in` class WordPress puts on signed-in pages.
+2. **The menu.** Select the **Join STEMEd+** menu item and, under Advanced, set its Additional CSS class to `sp-visitors-only`. Add a link **Set Up Your Profile** to `https://stemedplus.github.io/stemed-start-here/profile-helper/` with the class `sp-members-only`.
+3. **The banner.** At the top of the home page, add a Custom HTML block containing `wordpress/welcome-banner.html`.
+4. **Check it** in a private window (Join shows, no banner), then signed in (Set Up Your Profile and the banner show, Join doesn't).
+
+The banner shows to every signed-in member, not only new ones; change its words when most members have profiles. Clicks on its button are counted in GoatCounter as `home-profile-banner`.
+
 **Remember the WordPress side:** the menu and footer on stemedplus.org and member sites are pasted in by hand from Build Your STEMEd+ Site, so a menu change here also needs the footer code updated there.
 
 ## Redirect repositories
